@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ballot DApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">BNB Testnet • Ballot Smart Contract</div>
+      <h1>Децентрализованная система голосования</h1>
+      <p class="subtitle">
+        Web3-приложение для голосования, делегирования голосов и определения победителя
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="card wide">
+        <div class="card-header">
+          <div>
+            <span class="section-tag">Подключение</span>
+            <h2>Кошелёк и сеть</h2>
+          </div>
+          <button id="connectBtn" class="main-btn">Подключить MetaMask</button>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <span class="info-label">Кошелёк</span>
+            <span id="walletAddress" class="info-value">не подключен</span>
+          </div>
+
+          <div class="info-box">
+            <span class="info-label">Статус</span>
+            <span id="status" class="info-value status-pill">ожидание</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="section-tag">Администрирование</span>
+        <h2>Выдать право голоса</h2>
+        <p class="card-text">
+          Только председатель может выдать пользователю право участвовать в голосовании.
+        </p>
+
+        <label class="input-label" for="voterAddress">Адрес участника</label>
+        <input
+          type="text"
+          id="voterAddress"
+          placeholder="Введите 0x адрес пользователя"
+        />
+        <button id="giveRightBtn" class="main-btn full-btn">Выдать право</button>
+      </div>
+
+      <div class="card">
+        <span class="section-tag">Делегирование</span>
+        <h2>Передать голос</h2>
+        <p class="card-text">
+          Пользователь может делегировать свой голос другому участнику.
+        </p>
+
+        <label class="input-label" for="delegateAddress">Адрес делегата</label>
+        <input
+          type="text"
+          id="delegateAddress"
+          placeholder="Введите 0x адрес делегата"
+        />
+        <button id="delegateBtn" class="main-btn full-btn">Делегировать</button>
+      </div>
+
+      <div class="card wide">
+        <div class="card-header">
+          <div>
+            <span class="section-tag">Голосование</span>
+            <h2>Список предложений</h2>
+          </div>
+          <button id="loadProposalsBtn" class="main-btn">Загрузить предложения</button>
+        </div>
+
+        <p class="card-text">
+          После загрузки выбери предложение и отправь голос через MetaMask.
+        </p>
+
+        <div id="proposalList" class="proposal-list"></div>
+      </div>
+
+      <div class="card wide">
+        <div class="card-header">
+          <div>
+            <span class="section-tag">Результат</span>
+            <h2>Определение победителя</h2>
+          </div>
+          <button id="winnerBtn" class="main-btn accent-btn">Показать победителя</button>
+        </div>
+
+        <div class="winner-box">
+          <div class="winner-icon">🏆</div>
+          <div>
+            <div class="winner-label">Победившее предложение</div>
+            <div id="winnerName" class="winner-name">не определён</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
